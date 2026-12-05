@@ -14,7 +14,7 @@ def create_table():
         create table if not exists movies (
             id integer primary key autoincrement,
             title text not null,
-            director text not null,
+            director text not null
             )
     ''')
     conn.commit()
@@ -50,7 +50,7 @@ def read_movie(movie_id: int):
         return None
     return Movie(id = row["id"], title = row["title"], director = row["director"])
 
-def update_movie(movie_id: int) -> bool:
+def update_movie(movie_id: int, movie: MovieCreate) -> bool:
     conn = create_conn()
     cursor = conn.cursor()
 
@@ -68,6 +68,7 @@ def delete_movie(movie_id: int) -> bool:
     delete = cursor.rowcount
     conn.close()
     return delete > 0
+
 
 
 
